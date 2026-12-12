@@ -1,0 +1,2331 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TEA ASSIST — inventário REST",
+    "version": "1.0.0",
+    "description": "Inventário gerado das rotas implementadas. Os schemas Zod em packages/contracts/src e módulos da API são os contratos normativos dos campos; este inventário não é um SDK completo. Pedidos mutáveis requerem JSON e origem autorizada. Acesso clínico depende de vínculo por criança."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/auth/registo": {
+      "post": {
+        "summary": "POST /auth/registo",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "POST /auth/login",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/auth/demo": {
+      "post": {
+        "summary": "POST /auth/demo",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "POST /auth/refresh",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        },
+        "description": "Usa cookie HttpOnly tea_refresh; devolve novo JWT e roda o token do cookie."
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "POST /auth/logout",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/auth/recuperacao": {
+      "post": {
+        "summary": "POST /auth/recuperacao",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "GET /me",
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH /me",
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/me/sessoes": {
+      "get": {
+        "summary": "GET /me/sessoes",
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/me/sessoes/{id}": {
+      "delete": {
+        "summary": "DELETE /me/sessoes/{id}",
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/me/palavra-passe": {
+      "post": {
+        "summary": "POST /me/palavra-passe",
+        "tags": [
+          "me"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas": {
+      "get": {
+        "summary": "GET /criancas",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /criancas",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "201": {
+            "description": "Criança e consentimento criados."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/pesquisa": {
+      "post": {
+        "summary": "POST /criancas/pesquisa",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/{id}": {
+      "get": {
+        "summary": "GET /criancas/{id}",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH /criancas/{id}",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/{id}/responsaveis": {
+      "get": {
+        "summary": "GET /criancas/{id}/responsaveis",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/{id}/responsaveis/{uid}": {
+      "delete": {
+        "summary": "DELETE /criancas/{id}/responsaveis/{uid}",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/{id}/convites": {
+      "post": {
+        "summary": "POST /criancas/{id}/convites",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/{id}/consentimentos": {
+      "get": {
+        "summary": "GET /criancas/{id}/consentimentos",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /criancas/{id}/consentimentos",
+        "tags": [
+          "criancas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/consentimentos/{id}/revogar": {
+      "post": {
+        "summary": "POST /consentimentos/{id}/revogar",
+        "tags": [
+          "consentimentos"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/convites/aceitar": {
+      "post": {
+        "summary": "POST /convites/aceitar",
+        "tags": [
+          "convites"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/avaliacoes": {
+      "get": {
+        "summary": "GET /avaliacoes",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /avaliacoes",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/avaliacoes/{id}": {
+      "get": {
+        "summary": "GET /avaliacoes/{id}",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH /avaliacoes/{id}",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/avaliacoes/{id}/validar": {
+      "post": {
+        "summary": "POST /avaliacoes/{id}/validar",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/avaliacoes/{id}/analisar": {
+      "post": {
+        "summary": "POST /avaliacoes/{id}/analisar",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 150
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "202": {
+            "description": "Trabalho criado ou trabalho existente da avaliação."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/avaliacoes/{id}/resultado": {
+      "get": {
+        "summary": "GET /avaliacoes/{id}/resultado",
+        "tags": [
+          "avaliacoes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/resultados/{id}/revisoes": {
+      "get": {
+        "summary": "GET /resultados/{id}/revisoes",
+        "tags": [
+          "resultados"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /resultados/{id}/revisoes",
+        "tags": [
+          "resultados"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/relatorios": {
+      "get": {
+        "summary": "GET /relatorios",
+        "tags": [
+          "relatorios"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /relatorios",
+        "tags": [
+          "relatorios"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "202": {
+            "description": "PDF em fila."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/relatorios/{id}/pdf": {
+      "get": {
+        "summary": "GET /relatorios/{id}/pdf",
+        "tags": [
+          "relatorios"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF autenticado, sem cache.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/relatorios/{id}": {
+      "get": {
+        "summary": "GET /relatorios/{id}",
+        "tags": [
+          "relatorios"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/questionarios/activo": {
+      "get": {
+        "summary": "GET /questionarios/activo",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/painel": {
+      "get": {
+        "summary": "GET /painel",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/criancas/{id}/evolucao": {
+      "get": {
+        "summary": "GET /criancas/{id}/evolucao",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/trabalhos/{id}": {
+      "get": {
+        "summary": "GET /trabalhos/{id}",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/feedback": {
+      "post": {
+        "summary": "POST /feedback",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/pedidos-dados": {
+      "post": {
+        "summary": "POST /pedidos-dados",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      },
+      "get": {
+        "summary": "GET /pedidos-dados",
+        "tags": [
+          "geral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/utilizadores": {
+      "get": {
+        "summary": "GET /admin/utilizadores",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/utilizadores/{id}": {
+      "patch": {
+        "summary": "PATCH /admin/utilizadores/{id}",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/logs": {
+      "get": {
+        "summary": "GET /admin/logs",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/configuracao": {
+      "get": {
+        "summary": "GET /admin/configuracao",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/pedidos-dados": {
+      "get": {
+        "summary": "GET /admin/pedidos-dados",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/pedidos-dados/{id}": {
+      "patch": {
+        "summary": "PATCH /admin/pedidos-dados/{id}",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/feedback": {
+      "get": {
+        "summary": "GET /admin/feedback",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/admin/feedback/{id}": {
+      "patch": {
+        "summary": "PATCH /admin/feedback/{id}",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/auth/verificacao": {
+      "post": {
+        "summary": "POST /auth/verificacao",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    },
+    "/auth/redefinicao": {
+      "post": {
+        "summary": "POST /auth/redefinicao",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operação concluída; envelope data salvo nas listagens paginadas e no PDF."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão ausente, expirada ou revogada."
+          },
+          "403": {
+            "description": "Permissão ou origem insuficiente."
+          },
+          "404": {
+            "description": "Recurso inexistente ou fora do âmbito autorizado."
+          },
+          "409": {
+            "description": "Conflito de estado ou revisão."
+          },
+          "422": {
+            "description": "Validação do domínio."
+          },
+          "429": {
+            "description": "Limite de pedidos."
+          }
+        }
+      }
+    }
+  }
+}
